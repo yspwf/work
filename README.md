@@ -36,41 +36,15 @@
 
 ## 项目使用
 
-### 1. 环境要求
+### 1. 安装与启动
 
-- Node.js >= 16.x
-- PostgreSQL >= 12.x
-- Redis >= 6.x
-- NestJS CLI
-
-### 2. 安装与启动
-
-#### 2.1 安装依赖
+#### 1.1 安装依赖
 
 ```bash
 pnpm install
 ```
 
-#### 2.2 环境配置
-
-创建 `.env` 文件：
-
-```env
-# 数据库配置
-DB_HOST=localhost
-DB_PORT=5432
-DB_USER=postgres
-DB_PASSWORD=hello2026
-DB_NAME=admindata
-
-# Redis配置
-REDIS_HOST=localhost
-REDIS_PORT=6379
-REDIS_PASSWORD=
-REDIS_DB=0
-```
-
-#### 2.3 启动应用
+####  1.2 启动应用  
 
 ```bash
 # 开发模式
@@ -83,9 +57,9 @@ npm run start:prod
 
 应用将在 http://localhost:3000 启动。
 
-### 3. API接口
+### 2. API接口
 
-#### 3.1 同步处理交易
+#### 2.1 同步处理交易 
 
 ```bash
 POST /balance/transactions
@@ -116,7 +90,7 @@ POST /balance/transactions
 }
 ```
 
-#### 3.2 异步处理交易
+#### 2.2 异步处理交易
 
 ```bash
 POST /balance/transactions/async
@@ -143,7 +117,7 @@ POST /balance/transactions/async
 }
 ```
 
-#### 3.3 查询任务状态
+#### 2.3 查询任务状态
 
 ```bash
 GET /balance/tasks/:taskId
@@ -161,7 +135,7 @@ GET /balance/tasks/:taskId
 }
 ```
 
-#### 3.4 查询用户余额
+#### 2.4 查询用户余额
 
 ```bash
 GET /balance/:userId
@@ -175,9 +149,9 @@ GET /balance/:userId
 }
 ```
 
-### 4. 核心功能说明
+### 3. 核心功能说明
 
-#### 4.1 交易处理流程
+#### 3.1 交易处理流程
 
 1. **请求验证**：使用class-validator验证输入参数
 2. **监控记录**：创建Span记录请求链路
@@ -189,7 +163,7 @@ GET /balance/:userId
 8. **事务提交**：提交数据库事务
 9. **监控结束**：记录Span结束状态
 
-#### 4.2 异步任务处理
+#### 3.2 异步任务处理
 
 1. **任务创建**：生成唯一任务ID，保存任务状态
 2. **队列入队**：将任务发送到Bull队列
@@ -197,7 +171,7 @@ GET /balance/:userId
 4. **状态更新**：实时更新任务状态
 5. **结果查询**：提供任务状态查询接口
 
-#### 4.3 并发安全保障
+#### 3.3 并发安全保障
 
 - **数据库锁**：使用`pessimistic_write`锁锁定用户余额记录
 - **Redis锁**：异步任务使用Redis分布式锁
